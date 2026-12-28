@@ -1,11 +1,25 @@
 class User {
-  final String name;
+  final String firstName;
+  final String lastName;
   final String email;
+  final String course;
+  final String passwordHash;
+  final String salt;
+  final String role;
   final String registrationNumber;
 
   User({
-    required this.name,
+    required this.firstName,
+    required this.lastName,
     required this.email,
-    required this.registrationNumber,
+    required this.course,
+    required this.passwordHash,
+    required this.salt,
+    this.registrationNumber = '',
+    this.role = 'CR',
   });
+
+  String get name => '$firstName $lastName';
+
+  bool get isAdmin => role == 'Admin';
 }
